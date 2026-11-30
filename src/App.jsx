@@ -20,6 +20,7 @@ import HomePage from "./routing/home-page";
 import NotFound from "./routing/not-found";
 import ProductRouting from "./routing/products-routing";
 import DetailedProduct from "./routing/detailed-product";
+import LoginPageComponent from "./login-page/login-page-component";
 function App() {
   const [count, setCount] = useState(0);
   const triggerFunction = () => {
@@ -55,6 +56,7 @@ function App() {
       <Routes>
         <Route path="/list-of-products" element={<ProductRouting />} />
         <Route path="/product-details/:id" element={<DetailedProduct />} />
+        <Route path="/login-component" element={<LoginPageComponent />} />
       </Routes>
       {/* <ProductRouting /> */}
     </div>
