@@ -13,44 +13,27 @@ const LoginPageComponent = () => {
       [e.target.name]: e.target.value,
     });
   };
-  const handleSubmit = () => {
-    // e.preventDefault();
+  async function handleSubmit(e) {
+    e.preventDefault();
 
-    // try {
-    //   const response = await axios.post("http://localhost:29000/createUser", {
-    //     email: formData.email,
-    //     name: formData.name,
-    //     age: formData.age,
-    //   });
+    try {
+      const response = await axios.post("http://localhost:29000/createUser", {
+        email: formData.email,
+        name: formData.name,
+        age: formData.age,
+      });
 
-    //   if (response.data?.success) {
-    //     toast.update(toastId, {
-    //       render: "Data submitted successfully",
-    //       type: "success",
-    //       isLoading: false,
-    //       autoClose: 3000,
-    //     });
-    //   } else {
-    //     toast.update(toastId, {
-    //       render: response.data?.message || "Could not submit the data.",
-    //       type: "error",
-    //       isLoading: false,
-    //       autoClose: 5000,
-    //     });
-    //   }
-    // } catch (error) {
-    //   toast.update(toastId, {
-    //     render:
-    //       error.response?.data?.message ||
-    //       "Could not submit the data. Check that the server is running.",
-    //     type: "error",
-    //     isLoading: false,
-    //     autoClose: 5000,
-    //   });
-    // }
-    console.log("I am getting issues over ");
-    toast.success("successfully created");
-  };
+      if (response.data?.success) {
+        toast.success("successfully created");
+      } else {
+        toast.error("Issue");
+      }
+    } catch (error) {
+      toast.error("Issue");
+    }
+    // console.log("I am getting issues over ");
+    // toast.success("successfully created");
+  }
   return (
     <div>
       <h2>Login page component</h2>
