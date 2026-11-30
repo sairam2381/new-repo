@@ -13,7 +13,7 @@ const LoginPageComponent = () => {
       [e.target.name]: e.target.value,
     });
   };
-  const handleSubmit = async (e) => {
+  const handleSubmit = () => {
     // e.preventDefault();
 
     // try {
