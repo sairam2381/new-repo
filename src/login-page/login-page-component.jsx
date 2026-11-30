@@ -14,25 +14,42 @@ const LoginPageComponent = () => {
     });
   };
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    try {
-      const response = await axios.post("http://localhost:29000/createUser", {
-        email: formData.email,
-        name: formData.name,
-        age: formData.age,
-      });
+    // e.preventDefault();
 
-      if (response.data?.success) {
-        toast.success("Data submitted successfully");
-      } else {
-        toast.error(response.data?.message || "Could not submit the data.");
-      }
-    } catch (error) {
-      toast.error(
-        error.response?.data?.message ||
-          "Could not submit the data. Check that the server is running."
-      );
-    }
+    // try {
+    //   const response = await axios.post("http://localhost:29000/createUser", {
+    //     email: formData.email,
+    //     name: formData.name,
+    //     age: formData.age,
+    //   });
+
+    //   if (response.data?.success) {
+    //     toast.update(toastId, {
+    //       render: "Data submitted successfully",
+    //       type: "success",
+    //       isLoading: false,
+    //       autoClose: 3000,
+    //     });
+    //   } else {
+    //     toast.update(toastId, {
+    //       render: response.data?.message || "Could not submit the data.",
+    //       type: "error",
+    //       isLoading: false,
+    //       autoClose: 5000,
+    //     });
+    //   }
+    // } catch (error) {
+    //   toast.update(toastId, {
+    //     render:
+    //       error.response?.data?.message ||
+    //       "Could not submit the data. Check that the server is running.",
+    //     type: "error",
+    //     isLoading: false,
+    //     autoClose: 5000,
+    //   });
+    // }
+    console.log("I am getting issues over ");
+    toast.success("successfully created");
   };
   return (
     <div>

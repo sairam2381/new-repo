@@ -22,11 +22,6 @@ import ProductRouting from "./routing/products-routing";
 import DetailedProduct from "./routing/detailed-product";
 import LoginPageComponent from "./login-page/login-page-component";
 function App() {
-  const [count, setCount] = useState(0);
-  const triggerFunction = () => {
-    // toast.success("Login successful!");
-    toast.error("Login successful!");
-  };
   return (
     <div>
       {/* <Routes> */}
