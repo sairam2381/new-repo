@@ -1,7 +1,8 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
 const LoginPageComponent = () => {
+  const [data, setData] = useState(null);
   const [formData, setFormData] = useState({
     name: "",
     age: "",
@@ -13,6 +14,16 @@ const LoginPageComponent = () => {
       [e.target.name]: e.target.value,
     });
   };
+  async function fetchAllDetails() {
+    try {
+      const data = await axios("http://localhost:29000/userDetails");
+      if (data.data.success) {
+        setData(data.data);
+      }
+    } catch (e) {
+      toast.error("I have got few issues over here");
+    }
+  }
   async function handleSubmit(e) {
     e.preventDefault();
 
@@ -34,6 +45,10 @@ const LoginPageComponent = () => {
     // console.log("I am getting issues over ");
     // toast.success("successfully created");
   }
+  useEffect(() => {
+    fetchAllDetails();
+  }, []);
+
   return (
     <div>
       <h2>Login page component</h2>
@@ -46,6 +61,10 @@ const LoginPageComponent = () => {
         <input type="number" name="age" onChange={changeEvent} />
         <button type="submit">Submit</button>
       </form>
+      <h1>Datas</h1>
+      {data?.map?.((item, index) => {
+        return <div key={index}>{item}</div>;
+      })}
     </div>
   );
 };
