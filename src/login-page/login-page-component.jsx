@@ -74,7 +74,7 @@ const LoginPageComponent = () => {
             key={item._id}
             onClick={() => {
               // (index + 1);
-              navigate(`/login-component/:${item._id}`);
+              navigate(`/login-component/${item._id}`);
             }}
           >
             <p>Name: {item.name}</p>
