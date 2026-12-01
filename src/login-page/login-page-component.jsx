@@ -82,13 +82,7 @@ const LoginPageComponent = () => {
       <h1>Datas</h1>
       {data?.map((item, index) => {
         return (
-          <div
-            key={item._id}
-            onClick={() => {
-              // (index + 1);
-              navigate(`/login-component/${item._id}`);
-            }}
-          >
+          <div key={item._id}>
             <p>Name: {item.name}</p>
             <button
               onClick={() => {
@@ -96,6 +90,14 @@ const LoginPageComponent = () => {
               }}
             >
               Delete
+            </button>
+            <button
+              onClick={() => {
+                // (index + 1);
+                navigate(`/login-component/${item._id}`);
+              }}
+            >
+              View details
             </button>
           </div>
         );
