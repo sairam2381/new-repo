@@ -5,6 +5,7 @@ import { useNavigate } from "react-router";
 const LoginPageComponent = () => {
   const navigate = useNavigate();
   const [data, setData] = useState([]);
+  const [count, setCounter] = useState(false);
   const [formData, setFormData] = useState({
     name: "",
     age: "",
@@ -39,6 +40,7 @@ const LoginPageComponent = () => {
 
       if (response.data?.success) {
         toast.success("successfully created");
+        setCounter(!count);
       } else {
         toast.error("Issue");
       }
@@ -48,12 +50,22 @@ const LoginPageComponent = () => {
     // console.log("I am getting issues over ");
     // toast.success("successfully created");
   }
-  const clickedThing = (index) => {
-    toast.success(`successfully created ${index}`);
-  };
+  async function deleteNotesFunction(id) {
+    try {
+      const deleteNotes = await axios.delete(
+        `http://localhost:29000/deleteApi/${id}`,
+      );
+      if (deleteNotes.data.success) {
+        toast.success("Data deleted successfully");
+        setCounter(!count);
+      }
+    } catch (error) {
+      toast.error("Issue:", error);
+    }
+  }
   useEffect(() => {
     fetchAllDetails();
-  }, []);
+  }, [count]);
 
   return (
     <div>
@@ -78,6 +90,13 @@ const LoginPageComponent = () => {
             }}
           >
             <p>Name: {item.name}</p>
+            <button
+              onClick={() => {
+                deleteNotesFunction(item._id);
+              }}
+            >
+              Delete
+            </button>
           </div>
         );
       })}
