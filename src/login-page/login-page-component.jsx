@@ -1,8 +1,10 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
 import { toast } from "react-toastify";
+import { useNavigate } from "react-router";
 const LoginPageComponent = () => {
-  const [data, setData] = useState(null);
+  const navigate = useNavigate();
+  const [data, setData] = useState([]);
   const [formData, setFormData] = useState({
     name: "",
     age: "",
@@ -16,9 +18,10 @@ const LoginPageComponent = () => {
   };
   async function fetchAllDetails() {
     try {
-      const data = await axios("http://localhost:29000/userDetails");
+      const data = await axios.get("http://localhost:29000/userDetails");
+      // console.log("Data is:", data);
       if (data.data.success) {
-        setData(data.data);
+        setData(data.data.data);
       }
     } catch (e) {
       toast.error("I have got few issues over here");
@@ -45,6 +48,9 @@ const LoginPageComponent = () => {
     // console.log("I am getting issues over ");
     // toast.success("successfully created");
   }
+  const clickedThing = (index) => {
+    toast.success(`successfully created ${index}`);
+  };
   useEffect(() => {
     fetchAllDetails();
   }, []);
@@ -62,8 +68,18 @@ const LoginPageComponent = () => {
         <button type="submit">Submit</button>
       </form>
       <h1>Datas</h1>
-      {data?.map?.((item, index) => {
-        return <div key={index}>{item}</div>;
+      {data?.map((item, index) => {
+        return (
+          <div
+            key={item._id}
+            onClick={() => {
+              // (index + 1);
+              navigate(`/login-component/:${item._id}`);
+            }}
+          >
+            <p>Name: {item.name}</p>
+          </div>
+        );
       })}
     </div>
   );
